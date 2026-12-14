@@ -36,3 +36,10 @@ a {
     color-scheme: dark;
   }
 }
+
+/* PEREZMARIN partners marquee (src/app/perezmarin/page.tsx) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
