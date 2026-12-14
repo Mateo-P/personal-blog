@@ -71,6 +71,7 @@ const data = {
   },
   partners: {
     title: "Partners",
+    href: "https://mateo.perezmarin.co/",
     items: [
       { name: "SoFia", logo: "/partners/sofia.png" },
       { name: "Veho", logo: "/partners/veho.svg" },
@@ -170,24 +171,55 @@ export default function PerezMarin() {
           <Heading as="h2" {...heading} fontSize={{ base: "3xl", sm: "2.625rem" }}>
             {partners.title}
           </Heading>
-          <Flex mt={12} wrap="wrap" justify="center" align="center" gap={{ base: 10, md: 16 }}>
-            {partners.items.map(({ name, logo }) => (
-              // logos come in mixed colors; render them all white like the rest of the page
-              <Image
-                key={name}
-                src={logo}
-                alt={name}
-                // same box for every logo so wide and tall marks read the same size
-                h={{ base: 8, md: 10 }}
-                w={{ base: "110px", md: "140px" }}
-                objectFit="contain"
-                filter="brightness(0) invert(1)"
-                opacity={0.7}
-                _hover={{ opacity: 1 }}
-                transition="opacity 0.2s"
-              />
-            ))}
-          </Flex>
+          {/* Marquee like SoFia's testimonials: the list is rendered 4x and the track slides -50% (keyframes in
+              globals.css), so the loop is seamless. Pauses on hover; with reduced motion it becomes a manual scroller. */}
+          <Box
+            mt={12}
+            overflow="hidden"
+            maskImage="linear-gradient(to right, transparent, black 8%, black 92%, transparent)"
+            _motionReduce={{ overflowX: "auto" }}
+          >
+            <Flex
+              w="max-content"
+              py={2}
+              animation="marquee 40s linear infinite"
+              _hover={{ animationPlayState: "paused" }}
+              _motionReduce={{ animation: "none" }}
+            >
+              {[0, 1, 2, 3].map((copy) => (
+                <Flex
+                  key={copy}
+                  aria-hidden={copy > 0}
+                  align="center"
+                  gap={{ base: 10, md: 16 }}
+                  pr={{ base: 10, md: 16 }}
+                >
+                  {partners.items.map(({ name, logo }) => (
+                    <Link
+                      key={name}
+                      href={partners.href}
+                      cursor="pointer"
+                      tabIndex={copy > 0 ? -1 : undefined}
+                      flexShrink={0}
+                    >
+                      {/* logos come in mixed colors; render them gray, white on hover */}
+                      <Image
+                        src={logo}
+                        alt={copy > 0 ? "" : name}
+                        // same box for every logo so wide and tall marks read the same size
+                        h={{ base: 8, md: 10 }}
+                        w={{ base: "110px", md: "140px" }}
+                        objectFit="contain"
+                        filter="brightness(0) invert(0.55)"
+                        _hover={{ filter: "brightness(0) invert(1)" }}
+                        transition="filter 0.3s"
+                      />
+                    </Link>
+                  ))}
+                </Flex>
+              ))}
+            </Flex>
+          </Box>
         </Box>
 
         <Box as="section" id="contact" py={{ base: 24, md: 32 }} textAlign="center">
