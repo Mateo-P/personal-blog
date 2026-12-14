@@ -71,7 +71,6 @@ const data = {
   },
   partners: {
     title: "Partners",
-    href: "https://mateo.perezmarin.co/",
     items: [
       { name: "SoFia", logo: "/partners/sofia.png" },
       { name: "Veho", logo: "/partners/veho.svg" },
@@ -195,26 +194,21 @@ export default function PerezMarin() {
                   pr={{ base: 10, md: 16 }}
                 >
                   {partners.items.map(({ name, logo }) => (
-                    <Link
+                    // logos come in mixed colors; render them gray, white on hover
+                    <Image
                       key={name}
-                      href={partners.href}
-                      cursor="pointer"
-                      tabIndex={copy > 0 ? -1 : undefined}
+                      src={logo}
+                      alt={copy > 0 ? "" : name}
+                      // same box for every logo so wide and tall marks read the same size
+                      h={{ base: 8, md: 10 }}
+                      w={{ base: "110px", md: "140px" }}
                       flexShrink={0}
-                    >
-                      {/* logos come in mixed colors; render them gray, white on hover */}
-                      <Image
-                        src={logo}
-                        alt={copy > 0 ? "" : name}
-                        // same box for every logo so wide and tall marks read the same size
-                        h={{ base: 8, md: 10 }}
-                        w={{ base: "110px", md: "140px" }}
-                        objectFit="contain"
-                        filter="brightness(0) invert(0.55)"
-                        _hover={{ filter: "brightness(0) invert(1)" }}
-                        transition="filter 0.3s"
-                      />
-                    </Link>
+                      objectFit="contain"
+                      cursor="pointer"
+                      filter="brightness(0) invert(0.55)"
+                      _hover={{ filter: "brightness(0) invert(1)" }}
+                      transition="filter 0.3s"
+                    />
                   ))}
                 </Flex>
               ))}
