@@ -3,7 +3,9 @@ import {
   Box,
   Button,
   Container,
+  Flex,
   Heading,
+  Image,
   Link,
   SimpleGrid,
   Text,
@@ -17,7 +19,7 @@ import {
 } from "react-icons/lu";
 
 export const metadata: Metadata = {
-  title: "PerezMarin LLC",
+  title: "PEREZMARIN LLC",
   description: "Software engineering, forward-deployed engineering & investments.",
 };
 
@@ -41,7 +43,7 @@ const data = {
   hero: {
     title: "Software that ships. Capital that compounds.",
     subtitle:
-      "PerezMarin LLC builds and deploys production software for ambitious teams, and holds long-term investments.",
+      "PEREZMARIN LLC builds and deploys production software for ambitious teams, and holds long-term investments.",
   },
   services: {
     title: "What we do",
@@ -63,8 +65,18 @@ const data = {
         icon: LuLandmark,
         title: "Investments & Holdings",
         description:
-          "Long-term holding company for PerezMarin ventures and investments.",
+          "Long-term holding company for PEREZMARIN ventures and investments.",
       },
+    ],
+  },
+  partners: {
+    title: "Partners",
+    items: [
+      { name: "SoFia", logo: "/partners/sofia.png" },
+      { name: "Veho", logo: "/partners/veho.svg" },
+      { name: "SpyCloud", logo: "/partners/spycloud.svg" },
+      { name: "VMG Mechanical", logo: "/partners/vmg.svg" },
+      { name: "HealthJoy", logo: "/partners/healthjoy.svg" },
     ],
   },
   contact: {
@@ -74,7 +86,7 @@ const data = {
 };
 
 export default function PerezMarin() {
-  const { hero, services, contact } = data;
+  const { hero, services, partners, contact } = data;
   return (
     <Box
       minH="100vh"
@@ -86,7 +98,7 @@ export default function PerezMarin() {
     >
       <Container maxW="6xl" mx="auto" px={4}>
         <Text pt={8} fontWeight="medium">
-          PerezMarin LLC
+          PEREZMARIN
         </Text>
 
         <Box as="section" py={{ base: 20, md: 28 }}>
@@ -154,6 +166,30 @@ export default function PerezMarin() {
           </SimpleGrid>
         </Box>
 
+        <Box as="section" id="partners" py={{ base: 16, md: 24 }} textAlign="center">
+          <Heading as="h2" {...heading} fontSize={{ base: "3xl", sm: "2.625rem" }}>
+            {partners.title}
+          </Heading>
+          <Flex mt={12} wrap="wrap" justify="center" align="center" gap={{ base: 10, md: 16 }}>
+            {partners.items.map(({ name, logo }) => (
+              // logos come in mixed colors; render them all white like the rest of the page
+              <Image
+                key={name}
+                src={logo}
+                alt={name}
+                // same box for every logo so wide and tall marks read the same size
+                h={{ base: 8, md: 10 }}
+                w={{ base: "110px", md: "140px" }}
+                objectFit="contain"
+                filter="brightness(0) invert(1)"
+                opacity={0.7}
+                _hover={{ opacity: 1 }}
+                transition="opacity 0.2s"
+              />
+            ))}
+          </Flex>
+        </Box>
+
         <Box as="section" id="contact" py={{ base: 24, md: 32 }} textAlign="center">
           <Heading as="h2" {...heading} fontSize={{ base: "3xl", sm: "2.625rem" }}>
             {contact.title}
@@ -169,7 +205,7 @@ export default function PerezMarin() {
         </Box>
 
         <Text py={8} fontSize="sm" color={muted} borderTopWidth="1px" borderColor="#ffffff24">
-          © {new Date().getFullYear()} PerezMarin LLC
+          © {new Date().getFullYear()} PEREZMARIN LLC
         </Text>
       </Container>
     </Box>
