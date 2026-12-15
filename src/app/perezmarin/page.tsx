@@ -19,8 +19,21 @@ import {
 } from "react-icons/lu";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://perezmarin.co"),
   title: "PEREZMARIN LLC",
   description: "Software engineering, forward-deployed engineering & investments.",
+  // brand assets in public/perezmarin-*, Geist Medium like sofia-landing's
+  icons: {
+    icon: [
+      { url: "/perezmarin-icon.svg", type: "image/svg+xml" },
+      { url: "/perezmarin-icon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/perezmarin-apple-icon.png",
+  },
+  openGraph: {
+    title: "PEREZMARIN LLC",
+    images: [{ url: "/perezmarin-og-2400x1260.png", width: 2400, height: 1260 }],
+  },
 };
 
 const EMAIL = "contact@perezmarin.co";
